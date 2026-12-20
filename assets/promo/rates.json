@@ -1,6 +1,6 @@
 {
   "suppliedOn": "2026-12-20",
-  "checkedAt": "2026-12-20T10:15:48.764Z",
+  "checkedAt": "2026-12-20T15:43:55.207Z",
   "sourceUrl": "https://www.cardcosmic.com/",
   "basis": "NGN per 1 unit of card face currency; excludes bonuses and withdrawal fees",
   "brands": [
@@ -12,31 +12,31 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1341
+          "rate": 1342
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 835
+          "rate": 859
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 781
+          "rate": 777
         },
         {
           "region": "DE",
           "label": "Germany",
           "currency": "EUR",
-          "rate": 1162
+          "rate": 1138
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1393
+          "rate": 1395
         },
         {
           "region": "MX",
@@ -54,19 +54,19 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1249
+          "rate": 1245
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1528
+          "rate": 1578
         },
         {
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 1313
+          "rate": 1342
         },
         {
           "region": "MX",
@@ -78,13 +78,13 @@
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 781
+          "rate": 779
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 732
+          "rate": 730
         }
       ]
     },
@@ -96,7 +96,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1268
+          "rate": 1264
         },
         {
           "region": "CA",
@@ -108,25 +108,25 @@
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 764
+          "rate": 762
         },
         {
           "region": "MX",
           "label": "Mexico",
           "currency": "MXN",
-          "rate": 63
+          "rate": 62
         },
         {
           "region": "BR",
           "label": "Brazil",
           "currency": "BRL",
-          "rate": 208
+          "rate": 207
         },
         {
           "region": "MY",
           "label": "Malaysia",
           "currency": "MYR",
-          "rate": 282
+          "rate": 273
         }
       ]
     },
@@ -138,37 +138,37 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 982
+          "rate": 998
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1184
+          "rate": 1183
         },
         {
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 958
+          "rate": 955
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 667
+          "rate": 657
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 624
+          "rate": 623
         },
         {
           "region": "CH",
           "label": "Switzerland",
           "currency": "CHF",
-          "rate": 926
+          "rate": 923
         }
       ]
     },
@@ -180,7 +180,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 799
+          "rate": 796
         }
       ]
     }
