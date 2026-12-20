@@ -1,0 +1,50 @@
+/* The approved hero keeps its original size and colour throughout. */
+.transfer-guide{display:grid;grid-template-columns:1fr 1fr minmax(230px,.76fr);align-items:center;gap:clamp(22px,4vw,70px);margin:24px 0}
+.transfer-guide h3{font-size:18px;letter-spacing:-.025em}
+.transfer-guide p{margin-top:8px;line-height:1.65;color:var(--muted);font-size:14px}
+.transfer-guide .payout-record{display:flex;flex-flow:row;gap:17px;align-items:center;padding:15px 18px}
+.transfer-guide .payout-record img{width:38px;height:auto;border-radius:5px}
+.transfer-guide small{font-size:12px;color:#c5c6cb}
+.transfer-guide strong{font-size:22px}
+.trade-panel,.referral-panel{grid-template-columns:1fr;padding:28px clamp(18px,4vw,48px)}
+.trade-panel p,.referral-panel p{max-width:76ch}
+.step-kicker{font-weight:750;font-size:12px;color:var(--gold);letter-spacing:.08em}
+.verified-links{display:flex;gap:19px;font-weight:700;color:var(--gold);flex-wrap:wrap;margin-top:15px}
+.floor nav{row-gap:12px;column-gap:20px}
+.footer a:hover,.footer button:hover{color:var(--gold)}
+.consent .consent-actions button,.privacy-dialog .consent-actions button{padding:7px 13px;min-height:38px;border:1px solid #ffffff55;color:#ffedae;border-radius:11px}
+.privacy-dialog .consent-actions{justify-content:flex-start}
+.privacy-status{color:var(--gold)!important}
+.install .store-qr,.install .qr-note{display:none}
+.install .store-link.preferred{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+@media(min-width:841px){
+  .install{width:min(730px,calc(100vw - 60px));padding:30px 32px}
+  .install[open]{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  .install>*{grid-column:1}
+  .install .dialog-top{grid-column:1/-1;margin-bottom:17px}
+  .install .small{grid-column:1/-1;padding-top:18px;border-top:1px solid #ffffff20}
+  .install .store-buttons{grid-column:2;grid-row:3/8;align-self:start;margin-top:12px}
+  .install .store-link{display:flex;flex-direction:column;gap:12px;padding:11px 9px 12px;background:#101113;border-radius:15px}
+  .install .store-link img{height:auto;width:100%}
+  .install .store-qr{display:block;aspect-ratio:1;background:white;border-radius:6px}
+  .install .qr-note{display:block;grid-column:2;grid-row:2;color:#f7f7f8;font-size:14px;font-weight:650;text-align:center;align-self:end}
+  .install .install-code{margin-top:16px}
+  .install .code{padding-inline:10px}
+  .install .code b{font-size:18px}
+}
+@media(max-width:840px){
+  .transfer-guide{grid-template-columns:1fr;gap:18px;margin:16px 0 21px}
+  .transfer-guide h3{font-size:16px}
+  .transfer-guide p{margin-top:4px}
+  .transfer-guide .payout-record{max-width:450px}
+  .trade-panel,.referral-panel{padding:18px}
+  .drawer h3{font-size:23px}
+  .consent .consent-actions{gap:6px}
+  .consent .consent-actions button{font-size:12px;padding:5px 10px}
+}
+
+@media (max-height:720px){
+  .privacy-dialog .consent-actions{position:sticky;bottom:0;padding:10px 0;background:#1a1b20;box-shadow:0 15px 0 #1a1b20,0 -4px 12px #1a1b20}
+  .privacy-dialog .consent-actions button{font-size:12px;padding-inline:10px}
+}
+#estimate-note a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}

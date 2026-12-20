@@ -1,0 +1,243 @@
+/* One invitation and one copy target on every screen. */
+.phone-title{display:none}
+.offer .code[data-copied]::after{display:none}
+.copy-action{display:inline-flex;align-items:center;justify-content:center}
+.offer{
+  position:relative;isolation:isolate;display:block;overflow:hidden;
+  margin:0 0 14px;padding:17px 20px 14px;border:0;border-radius:20px;
+  color:#201a11;background:linear-gradient(116deg,#ffd165 1%,#ffe6a2 52%,#edb344 100%);
+  box-shadow:inset 0 1px 0 #fff7d0cb,inset 0 0 0 1px #ffec9e4d,0 14px 32px -22px #000;
+}
+.offer::before,.offer::after{content:"";pointer-events:none;position:absolute;z-index:-1}
+.offer::before{
+  inset:0;
+  background:repeating-radial-gradient(ellipse 50% 130% at 100% 85%,transparent 0px 5.7px,#fff8d35e 6px 6.8px);
+  mask-image:linear-gradient(90deg,transparent 38%,#000);
+}
+.offer::after{
+  background:center / contain no-repeat url("bonus-gift.webp");
+  width:125px;aspect-ratio:1;right:8px;top:-3px;
+  transform:rotate(9deg);filter:drop-shadow(0 9px 9px #70400540)
+}
+.offer .offer-title strong span{margin-right:.025em}
+.offer .offer-title{color:#191712;display:block}
+.offer .offer-title strong{font-size:27px;letter-spacing:-.045em;line-height:1.13}
+.offer-title strong span{font-size:48px;font-weight:800;letter-spacing:-.056em}
+.offer-main p{font-size:14px;font-weight:700;color:#352a13;margin-top:4px;line-height:1.35}
+.offer-main .bonus-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin:0 0 2px}
+.offer .code{width:100%;margin:12px 0 8px;display:flex;justify-content:space-between;
+  background:#fff9e8;border:0;color:#191816;padding:5px 5px 5px 16px;border-radius:12px;
+  box-shadow:0 1px 3px #8d631634,inset 0 0 0 1px #ffffffe6;
+}
+.offer .code b{font-size:29px;letter-spacing:.085em}
+.offer .copy-action{border-radius:9px;background:#1b1a19;color:#fff8e8;gap:7px;min-height:42px;min-width:114px;font-size:13px;font-weight:750;padding:7px 13px;transition:background .15s}
+.offer .code:is(:hover,:focus-visible) .copy-action{background:#35312b}
+.offer .code:focus-visible,.conditions a:focus-visible{outline-color:#241908}
+.offer .code[data-copied] .copy-action{background:#10533d}
+.offer .conditions,.offer .conditions a{color:#3d3017;font-size:12px;font-weight:620;line-height:1.42}
+.offer .conditions a{font-weight:800;text-underline-offset:2px;white-space:nowrap}
+
+#estimate{display:flex;flex-direction:column}
+.result{border:0;align-items:flex-end;margin:0;padding:0}
+#estimate-note{margin:4px 0 15px;padding-bottom:15px;border-bottom:1px solid #ffffff1f}
+
+@media(max-width:840px){
+  .desktop-title{display:none}
+  .phone-title{display:inline}
+  .hero-layout{padding:16px 0 18px}
+  .story{min-height:108px;margin-bottom:16px}
+  .calc>.gold-btn{margin-top:15px}
+  .calc{padding:18px 17px 15px}
+  .result strong{font-size:33px}
+  .result strong.long{font-size:clamp(18px,5.5vw,26px)}
+  #estimate-note{margin-bottom:13px;padding-bottom:13px}
+  #estimate .result strong[data-rate-unit]{font-size:16px}
+  .calc-title{margin-bottom:16px}
+  .amount-row{margin-top:11px}
+}
+@media(max-width:540px){
+  .hero-layout{padding-top:12px}
+  .story{min-height:86px;margin-bottom:13px}
+  .story h1{margin-top:6px}
+  .offer{padding:16px 16px 13px;border-radius:18px}
+  .offer::after{width:min(29vw,126px);right:2%;top:0}
+  .offer .offer-title strong{font-size:clamp(22px,6.25vw,26px)}
+  .offer-title strong span{font-size:clamp(38px,11.5vw,48px)}
+  .offer-main p{font-size:clamp(12px,3.3vw,14px);margin-top:3px}
+  .offer .code{margin:11px 0 8px}
+  .offer .code b{font-size:clamp(25px,7.2vw,31px)}
+  .offer .conditions,.offer .conditions a{font-size:clamp(11px,2.93vw,12.5px)}
+  .calc{padding:17px 16px 14px}
+  .calc>.gold-btn{margin-top:14px}
+}
+@media(max-width:380px){
+  .offer{padding-inline:14px}
+  .offer .code{padding-left:13px}
+  .result strong{font-size:30px}
+  .offer .copy-action{min-width:102px;padding-inline:10px;font-size:12px}
+  .calc{padding-inline:12px}
+}
+@media(max-width:840px) and (max-height:765px){
+  .hero-layout{padding-top:9px}
+  .story{min-height:68px;margin-bottom:11px}
+  .story h1{font-size:clamp(24px,6.8vw,33px);margin:0}
+  .art{max-width:187px;right:-2%}
+  .place{display:none}
+  .offer{padding-block:12px 11px;margin-bottom:12px}
+  .offer-title strong span{font-size:clamp(36px,10.8vw,43px)}
+  .offer::after{top:-2px;width:min(27vw,105px)}
+  .offer .code{margin:8px 0 7px}
+  .calc{padding-block:13px 12px}
+  .calc-title{margin-bottom:9px}
+  .amount-row{margin-top:8px}
+  #estimate-note{margin-bottom:10px;padding-bottom:10px}
+  .calc>.gold-btn{margin-top:11px}
+}
+@media(min-width:541px) and (max-width:840px) and (min-height:691px) and (max-height:765px){
+  .story{min-height:91px}
+  .art{max-width:230px;right:0}
+}
+@media(max-width:840px) and (max-height:690px){
+  .story,.consent:not([hidden])+main .story{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);margin:0}
+  .hero-layout{padding-top:12px}
+  .offer{margin-bottom:10px}
+  .offer .code{padding-block:4px}
+  .offer .copy-action{min-height:39px}
+}
+@media(max-width:355px){
+  .offer .conditions{text-wrap:pretty}
+  .result strong{font-size:29px}
+  #estimate .result strong[data-rate-unit]{font-size:14px}
+  .result span{font-size:11px}
+  .offer .bonus-label{font-size:10px}
+  .offer::after{width:26vw;right:1%;top:1px}
+}
+@media(max-width:840px) and (max-height:630px){
+  .calc{padding-block:10px}
+  .calc-title{margin-bottom:7px}
+  .hero-layout{padding-top:8px}
+  #estimate-note{margin-bottom:7px;padding-bottom:7px}
+  .amount-row{margin-top:6px}
+  .control{height:42px}
+  .presets button{min-height:40px}
+  .offer{padding-block:10px}
+  .offer .conditions,.offer .conditions a{font-size:11px}
+  .offer .code{margin-block:7px 6px}
+  .calc>.gold-btn{margin-top:9px}
+}
+
+@media(max-width:540px) and (max-height:600px){
+  .amount-row label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .amount-row{margin-top:9px}
+  .amount-input{margin-top:0}
+}
+@media(max-width:540px) and (min-height:766px) and (max-height:865px){
+  .consent:not([hidden])+main .story{min-height:70px;margin-bottom:10px}
+  .consent:not([hidden])+main .place{display:none}
+  .consent:not([hidden])+main .story h1{margin-top:0}
+  .consent:not([hidden])+main .art{max-width:185px}
+}
+
+/* The desktop offer and quote form share the same right-hand column. */
+@media (min-width:841px){
+  .hero-layout{
+    grid-template-areas:"story offer" "story rates";
+    grid-template-columns:minmax(0,1fr) minmax(500px,.93fr);
+    row-gap:18px;column-gap:clamp(36px,4.8vw,70px);
+    padding-block:clamp(32px,4.6vh,62px);
+  }
+  .story{grid-area:story}
+  .offer{grid-area:offer;align-self:end;margin:0;padding:20px 26px 17px;border-radius:23px}
+  .offer::before{
+    background:repeating-radial-gradient(ellipse 48% 118% at 96% 104%,transparent 0 6px,#fff8d36b 6.3px 7px);
+    mask-image:linear-gradient(90deg,transparent 43%,#000 92%)
+  }
+  .offer::after{
+    width:37%;right:1.4%;top:46%;transform:translateY(-50%) rotate(10deg);
+    filter:drop-shadow(0 13px 11px #6e42064d)
+  }
+  .offer-main .bonus-label{font-size:12px;letter-spacing:.15em}
+  .offer .offer-title strong{font-size:29px;line-height:1.06}
+  .offer-title strong span{font-size:54px}
+  .offer-main p{font-size:15px}
+  .offer .code{width:62.5%;min-width:285px;max-width:325px;padding:5px 5px 5px 15px;margin:13px 0 10px}
+  .offer .code b{font-size:30px}
+  .offer .copy-action{min-width:120px;min-height:44px;font-size:14px}
+  .offer .conditions,.offer .conditions a{font-size:12.5px}
+  .calc{grid-area:rates;align-self:start;padding:23px 26px 20px;border-radius:23px}
+  .calc-title{margin-bottom:17px}
+  .calc-title h2{font-size:23px}
+  .control{height:48px}
+  .amount-row{margin-top:13px}
+  .result strong{font-size:40px}
+  .result [data-rate-unit]{font-size:18px}
+  .calc>.gold-btn{margin-top:17px;min-height:50px}
+  .asof{margin-top:10px}
+}
+@media (min-width:841px) and (max-width:1140px){
+  .hero-layout{grid-template-columns:minmax(0,1fr) minmax(396px,1.07fr);column-gap:28px}
+  .offer{padding-inline:21px}
+  .offer .code{width:65%;min-width:256px;padding-left:12px}
+  .offer .code b{font-size:26px}
+  .offer .copy-action{min-width:104px;padding-inline:9px;font-size:13px}
+  .offer::after{width:34%;right:1%}
+  .offer-title strong span{font-size:46px}
+  .offer .offer-title strong{font-size:25px}
+  .offer-main p{font-size:14px}
+  .offer .conditions,.offer .conditions a{font-size:12px}
+  .calc{padding-inline:20px}
+  .presets button{min-width:42px;padding-inline:7px}
+  .story h1{font-size:5.55vw}
+}
+@media (min-width:841px) and (max-width:960px){
+  .offer::after{width:31%;top:37%;right:1.5%}
+  .offer .code{width:72%}
+  .offer-title strong span{font-size:43px}
+  .offer .offer-title strong{font-size:24px}
+  .calc-title h2{font-size:21px}
+  .control select{padding-right:24px}
+  .control .icon{right:7px}
+  .presets button{min-width:39px}
+  .result strong{font-size:35px}
+  .result [data-rate-unit]{font-size:16px}
+}
+@media (min-width:841px) and (min-height:816px) and (max-height:855px){
+  .hero-layout{padding-block:27px;row-gap:16px}
+  .offer{padding-block:16px 14px}
+  .calc{padding-block:20px 16px}
+}
+@media (min-width:841px) and (max-height:815px){
+  .navigation{height:66px}
+  .hero-layout{padding-block:24px;row-gap:14px}
+  .story h1{margin:16px 0;font-size:min(5.55vw,71px)}
+  .story p{font-size:17px}
+  .art{margin-block:6px -8px}
+  .offer{padding-block:15px 13px}
+  .offer::after{max-width:175px}
+  .offer-main .bonus-label{font-size:11px}
+  .offer-title strong span{font-size:min(4.6vw,48px)}
+  .offer .code{margin-block:10px 8px}
+  .offer .copy-action{min-height:40px}
+  .calc{padding-block:18px 14px}
+  .calc-title{margin-bottom:12px}
+  .control{height:45px}
+  .amount-row{margin-top:10px}
+  .selects .control,.amount-input{margin-top:5px}
+  #estimate-note{margin-bottom:12px;padding-bottom:11px}
+  .result strong{font-size:36px}
+  .result [data-rate-unit]{font-size:17px}
+  .calc>.gold-btn{margin-top:13px;min-height:46px}
+  .asof{margin-top:7px}
+}
+
+@media (min-width:841px) and (max-height:745px){
+  .hero-layout{padding-block:16px;row-gap:12px}
+  .offer{padding-block:12px 11px}
+  .offer .code{margin-block:8px 6px}
+  .offer::after{max-width:160px}
+  .offer-main p{margin-top:2px}
+  .calc-title{margin-bottom:9px}
+  .calc{padding-block:14px 12px}
+  #estimate-note{margin-bottom:9px;padding-bottom:9px}
+  .calc>.gold-btn{margin-top:11px}
+}
