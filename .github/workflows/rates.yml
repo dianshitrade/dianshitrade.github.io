@@ -1,0 +1,52 @@
+name: CardCosmic public rates
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rates.yml'
+      - '.github/refresh.mjs'
+      - '.github/public-rates.mjs'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: cardcosmic-public-prices
+  cancel-in-progress: false
+jobs:
+  rates:
+    if: github.repository == 'dianshitrade/dianshitrade.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate the public table and all reference amounts
+        run: |
+          set -eu
+          node .github/refresh.mjs || { sleep 25; node .github/refresh.mjs; }
+          git diff --check
+          git add -- assets/promo/rates.json rates.html apple-rate-today.html gift-card-hub.html blog.html tiktok.html social-growth.html sell-gift-cards-nigeria.html
+          test "$(git diff --name-only --cached | wc -l)" -eq 8
+          git diff --quiet
+      - name: Publish the validated snapshot without overwriting newer commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh CardCosmic reference rates"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the public rate file
+        run: |
+          for trial in {1..18}; do
+            sleep 12
+            if curl -qfsS --max-time 8 "https://cardcosmic.top/assets/promo/rates.json?build=$GITHUB_RUN_ID-$trial" | cmp -s - assets/promo/rates.json; then
+              exit 0
+            fi
+          done
+          echo 'Rate file did not reach Pages in the expected time.' >&2
+          exit 1
