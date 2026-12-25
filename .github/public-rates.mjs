@@ -20,6 +20,12 @@ const catalog = [
   ["xbox", "XBOX", "Xbox", ["US", "UK", "EU", "CA", "AU", "CH"]],
   ["ebay", "Ebay", "eBay", ["US"]]
 ];
+// These two Steam tables have both been verified on CardCosmic's public site.
+// Never infer a currency from the order of the source cells.
+const steamAlternates = {MX:59, CH:1284}; // last reviewed NGN/unit for a returning market
+function marketsFor(id, regions, hasSwiss) {
+  return id==="steam" && hasSwiss ? regions.map(r=>r==="MX"?"CH":r) : regions;
+}
 const dateInLagos = new Intl.DateTimeFormat("sv-SE", {timeZone:"Africa/Lagos"});
 const basis = "NGN per 1 unit of card face currency; excludes bonuses and withdrawal fees";
 
@@ -31,8 +37,9 @@ export function validateSnapshot(data) {
     throw Error("Invalid rate source or check time");
   }
   if (data.brands.length !== catalog.length) throw Error("Unexpected brand count");
-  for (const [i, [id, , name, regions]] of catalog.entries()) {
+  for (const [i, [id, , name, defaults]] of catalog.entries()) {
     const brand = data.brands[i];
+    const regions = marketsFor(id, defaults, brand.rates.some(r=>r.region==="CH"));
     if (brand.id !== id || brand.name !== name || brand.rates.length !== regions.length) {
       throw Error(`Invalid brand or rate count for ${id}`);
     }
@@ -67,8 +74,9 @@ export function parseRates(html, checked = new Date()) {
     tables.set(title, cells);
   }
   if (tables.size !== catalog.length) throw Error("Unexpected public rate table size");
-  const brands = catalog.map(([id, title, name, regions]) => {
+  const brands = catalog.map(([id, title, name, defaults]) => {
     const cells = tables.get(title);
+    const regions = marketsFor(id, defaults, cells?.has(markets.CH[0]));
     if (cells?.size !== regions.length) throw Error(`Incomplete or changed rates for ${title}`);
     const rates = regions.map(region => {
       const [key, label, currency] = markets[region];
@@ -87,6 +95,12 @@ export function checkChanges(previous, next) {
     const prior = previous.brands.find(item => item.id === brand.id);
     for (const row of brand.rates) {
       const old = prior?.rates.find(item => item.region === row.region && item.currency === row.currency);
+      if (!old) {
+        const baseline = brand.id==="steam" && steamAlternates[row.region];
+        if (!baseline || Math.abs(row.rate/baseline-1)>.25) {
+          throw Error(`Review new market for ${brand.id} / ${row.region}`);
+        }
+      }
       if (old && (row.rate >= old.rate * 2 || row.rate <= old.rate / 2)) {
         throw Error(`Verify large rate change for ${brand.id} / ${row.region}: ${old.rate} to ${row.rate}`);
       }

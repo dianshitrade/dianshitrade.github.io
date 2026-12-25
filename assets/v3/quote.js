@@ -15,12 +15,13 @@ const markets = { apple:"US CA AU DE UK MX", steam:"US UK EU MX CA AU", razergol
 const currencies = { US:"USD", CA:"CAD", AU:"AUD", DE:"EUR", UK:"GBP", MX:"MXN", EU:"EUR", BR:"BRL", MY:"MYR", CH:"CHF" };
 export const refreshEvery = 5 * 60_000, staleAfter = 2 * 60 * 60_000;
 
-function validSnapshot(snapshot) {
+export function validSnapshot(snapshot) {
   const checked = Date.parse(snapshot.checkedAt);
   return snapshot.sourceUrl==="https://www.cardcosmic.com/" && Number.isFinite(checked) &&
     checked<=Date.now()+15*60_000 && Array.isArray(snapshot.brands) && snapshot.brands.length===5 &&
     snapshot.brands.every(({id, rates, name},i) => id===Object.keys(names)[i] && typeof name==="string" &&
-      Array.isArray(rates) && rates.map(r=>r.region).join(" ")===markets[id] &&
+      Array.isArray(rates) && rates.map(r=>r.region).join(" ")===
+        (id==="steam" && rates.some(r=>r.region==="CH") ? "US UK EU CH CA AU" : markets[id]) &&
       rates.every(r=>Number.isSafeInteger(r.rate) && r.rate>0 && Object.hasOwn(currencies,r.region) &&
         r.currency===currencies[r.region] && typeof r.label==="string"));
 }

@@ -61,7 +61,7 @@ function mount(snapshot) {
     $("#checked").textContent = (older?"Older rate · ":"Checked ") + checked.toLocaleString("en-GB",{...lagos,hour:"2-digit",minute:"2-digit",hourCycle:"h23"})+" WAT";
     $("#checked").classList.toggle("older",older);
   }
-  function updateMarkets(preferred) {
+  function updateMarkets(preferred, preserve=false) {
     const b=currentBrand();
     $("#brand-icon").src="assets/promo/"+b.id+".png";
     market.replaceChildren(...b.rates.map(r=>{
@@ -71,9 +71,29 @@ function mount(snapshot) {
       return opt;
     }));
     if (b.rates.some(r=>r.region===preferred)) market.value=preferred;
+    else if(preserve && b.id==="steam" && ["MX","CH"].includes(preferred)){
+      const unavailable=new Option(preferred+" unavailable",preferred,false,true);
+      unavailable.disabled=true;
+      market.add(unavailable);
+      market.value=preferred;
+    }
   }
   function render(animate=false){
     const b=currentBrand(),r=b.rates.find(x=>x.region===market.value);
+    if (!r) {
+      market.title="Choose a listed market";
+      $("[data-rate-currency]").textContent="—";
+      unit.textContent="Unavailable";
+      $("[data-quote-label]").textContent=names[b.id]+" estimate";
+      out.textContent="—";
+      note.textContent="No current rate for this market. Select another country only if it matches your card.";
+      note.classList.add("error");
+      selected.hidden=true;
+      selected.textContent="";
+      amount.setAttribute("aria-invalid","false");
+      $$(".quotes button").forEach(el=>el.setAttribute("aria-pressed","false"));
+      return false;
+    }
     const q=quoteFor(snapshot,b.id,r.region,amount.value);
     market.title=r.label;
     $("[data-rate-currency]").textContent=r.currency;
@@ -146,7 +166,7 @@ function mount(snapshot) {
   narrow.addEventListener("change",labelBrands);
   labelBrands();
   if(snapshot.brands.some(b=>b.id===params.get("brand")))brand.value=params.get("brand");
-  updateMarkets(params.get("region"));
+  updateMarkets(params.get("region"),true);
   if (!quoteFor(snapshot,brand.value,market.value,params.get("amount")||"").error)amount.value=params.get("amount");
   brand.addEventListener("change",()=>{ updateMarkets(market.value);commit(); });
   market.addEventListener("change",commit);
@@ -168,6 +188,7 @@ function mount(snapshot) {
       failed=false;
       if(next.checkedAt!==snapshot.checkedAt){
         snapshot=next;
+        updateMarkets(market.value,true);
         snapshot.brands.forEach((b,i)=>showPrice(quoteStrip.children[i],b));
         render();
       }

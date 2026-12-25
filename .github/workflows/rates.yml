@@ -1,7 +1,8 @@
 name: CardCosmic public rates
 on:
   schedule:
-    - cron: '23 * * * *'
+    # A second opportunity if GitHub delays or skips a scheduled event.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -9,6 +10,7 @@ on:
       - '.github/workflows/rates.yml'
       - '.github/refresh.mjs'
       - '.github/public-rates.mjs'
+      - '.github/rate-markup.mjs'
 permissions:
   contents: write
   pages: write
@@ -23,8 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: main
           persist-credentials: false
+      - name: Skip closely spaced scheduled runs
+        id: timing
+        run: |
+          age=$(node -p "Math.floor((Date.now()-Date.parse(require('./assets/promo/rates.json').checkedAt))/1000)")
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$age" -ge 0 ] && [ "$age" -lt 2700 ]; then
+            echo 'fresh=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Validate the public table and all reference amounts
+        if: steps.timing.outputs.fresh != 'true'
         run: |
           set -eu
           node .github/refresh.mjs || { sleep 25; node .github/refresh.mjs; }
@@ -33,6 +44,7 @@ jobs:
           test "$(git diff --name-only --cached | wc -l)" -eq 8
           git diff --quiet
       - name: Publish the validated snapshot without overwriting newer commits
+        if: steps.timing.outputs.fresh != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -41,6 +53,7 @@ jobs:
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Verify the public rate file
+        if: steps.timing.outputs.fresh != 'true'
         run: |
           for trial in {1..18}; do
             sleep 12
