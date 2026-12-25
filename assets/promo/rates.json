@@ -1,6 +1,6 @@
 {
   "suppliedOn": "2026-12-25",
-  "checkedAt": "2026-12-25T09:05:25.048Z",
+  "checkedAt": "2026-12-25T16:31:57.821Z",
   "sourceUrl": "https://www.cardcosmic.com/",
   "basis": "NGN per 1 unit of card face currency; excludes bonuses and withdrawal fees",
   "brands": [
@@ -12,19 +12,19 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1298
+          "rate": 1315
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 789
+          "rate": 796
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 755
+          "rate": 768
         },
         {
           "region": "DE",
@@ -36,7 +36,7 @@
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1315
+          "rate": 1336
         },
         {
           "region": "MX",
@@ -54,7 +54,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1231
+          "rate": 1263
         },
         {
           "region": "UK",
@@ -66,7 +66,7 @@
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 1305
+          "rate": 1309
         },
         {
           "region": "CH",
@@ -96,7 +96,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1220
+          "rate": 1232
         },
         {
           "region": "CA",
@@ -138,19 +138,19 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 920
+          "rate": 958
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1063
+          "rate": 1052
         },
         {
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 960
+          "rate": 968
         },
         {
           "region": "CA",
@@ -180,7 +180,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 800
+          "rate": 779
         }
       ]
     }
