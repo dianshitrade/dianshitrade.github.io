@@ -1,6 +1,6 @@
 {
   "suppliedOn": "2026-12-27",
-  "checkedAt": "2026-12-27T02:32:15.543Z",
+  "checkedAt": "2026-12-27T09:26:30.081Z",
   "sourceUrl": "https://www.cardcosmic.com/",
   "basis": "NGN per 1 unit of card face currency; excludes bonuses and withdrawal fees",
   "brands": [
@@ -12,31 +12,31 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1318
+          "rate": 1317
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 831
+          "rate": 839
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 768
+          "rate": 784
         },
         {
           "region": "DE",
           "label": "Germany",
           "currency": "EUR",
-          "rate": 1107
+          "rate": 1135
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1350
+          "rate": 1364
         },
         {
           "region": "MX",
@@ -54,37 +54,37 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1234
+          "rate": 1247
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1563
+          "rate": 1574
         },
         {
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 1320
+          "rate": 1332
         },
         {
           "region": "MX",
           "label": "Mexico",
           "currency": "MXN",
-          "rate": 61
+          "rate": 62
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 852
+          "rate": 858
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 717
+          "rate": 722
         }
       ]
     },
@@ -96,19 +96,19 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1261
+          "rate": 1256
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 842
+          "rate": 848
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 749
+          "rate": 754
         },
         {
           "region": "MX",
@@ -120,13 +120,13 @@
           "region": "BR",
           "label": "Brazil",
           "currency": "BRL",
-          "rate": 221
+          "rate": 225
         },
         {
           "region": "MY",
           "label": "Malaysia",
           "currency": "MYR",
-          "rate": 278
+          "rate": 280
         }
       ]
     },
@@ -138,37 +138,37 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 907
+          "rate": 914
         },
         {
           "region": "UK",
           "label": "United Kingdom",
           "currency": "GBP",
-          "rate": 1076
+          "rate": 1084
         },
         {
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 970
+          "rate": 977
         },
         {
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 622
+          "rate": 627
         },
         {
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 612
+          "rate": 616
         },
         {
           "region": "CH",
           "label": "Switzerland",
           "currency": "CHF",
-          "rate": 949
+          "rate": 956
         }
       ]
     },
@@ -180,7 +180,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 781
+          "rate": 786
         }
       ]
     }
