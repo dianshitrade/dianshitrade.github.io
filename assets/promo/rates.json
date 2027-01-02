@@ -1,6 +1,6 @@
 {
-  "suppliedOn": "2027-01-01",
-  "checkedAt": "2027-01-01T22:53:12.413Z",
+  "suppliedOn": "2027-01-02",
+  "checkedAt": "2027-01-02T03:25:28.670Z",
   "sourceUrl": "https://www.cardcosmic.com/",
   "basis": "NGN per 1 unit of card face currency; excludes bonuses and withdrawal fees",
   "brands": [
@@ -12,7 +12,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1343
+          "rate": 1337
         },
         {
           "region": "CA",
@@ -24,7 +24,7 @@
           "region": "AU",
           "label": "Australia",
           "currency": "AUD",
-          "rate": 792
+          "rate": 804
         },
         {
           "region": "DE",
@@ -54,7 +54,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1125
+          "rate": 1252
         },
         {
           "region": "UK",
@@ -66,7 +66,7 @@
           "region": "EU",
           "label": "Euro area",
           "currency": "EUR",
-          "rate": 1193
+          "rate": 1307
         },
         {
           "region": "CH",
@@ -96,7 +96,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1250
+          "rate": 1252
         },
         {
           "region": "CA",
@@ -138,7 +138,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 1072
+          "rate": 1036
         },
         {
           "region": "UK",
@@ -156,7 +156,7 @@
           "region": "CA",
           "label": "Canada",
           "currency": "CAD",
-          "rate": 668
+          "rate": 658
         },
         {
           "region": "AU",
@@ -180,7 +180,7 @@
           "region": "US",
           "label": "United States",
           "currency": "USD",
-          "rate": 785
+          "rate": 787
         }
       ]
     }
